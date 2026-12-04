@@ -416,12 +416,12 @@ def admin_page(request: Request, error: Optional[int] = None, setup_error: Optio
 def home():
     return FileResponse(BASE_DIR / "index.html")
 
-for page in ["index.html", "about.html", "experience.html", "projects.html", "cyberlab.html", "certifications.html", "contact.html", "game.html", "services.html"]:
+for page in ["index.html", "about.html", "experience.html", "projects.html", "cyberlab.html", "certifications.html", "contact.html", "game.html", "game-2d.html", "services.html"]:
     path = "/" + page
     app.add_api_route(path, lambda p=page: FileResponse(BASE_DIR / p), methods=["GET"], include_in_schema=False)
 
 # Static assets and downloadable CV.
-for name in ["styles.css", "script.js", "game.css", "game.js", "game-engine.js", "game-levels.js", "game-art.js", "admin.css", "admin.js", "EDDY_BIEGON_CV.docx"]:
+for name in ["styles.css", "script.js", "game.css", "game.js", "game-engine.js", "game-levels.js", "game-art.js", "game3d.js", "game3d-engine.js", "game3d-renderer.js", "game3d-software.js", "game-three.js", "game-three.LICENSE.txt", "admin.css", "admin.js", "EDDY_BIEGON_CV.docx"]:
     path = "/" + name
     app.add_api_route(path, lambda n=name: FileResponse(BASE_DIR / n), methods=["GET"], include_in_schema=False)
 

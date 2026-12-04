@@ -1,6 +1,6 @@
 # Eddy Biegon — Portfolio Website
 
-A full-stack personal portfolio built with **FastAPI, HTML, CSS, JavaScript and SQLite**, featuring the v6 blue/black/red interface, responsive pages, dynamic public content, GitHub activity feed, project filters and quick views, theme switching, and the interactive **Iron Protocol** 2D action game.
+A full-stack personal portfolio built with **FastAPI, HTML, CSS, JavaScript and SQLite**, featuring the v6 blue/black/red interface, responsive pages, dynamic public content, GitHub activity feed, project filters and quick views, theme switching, and the interactive **Iron Protocol** 3D action game (with the complete 2D edition available).
 
 **Live portfolio:** https://eddy-biegon-portfolio.onrender.com/  
 **Featured projects:** [NexusDesk](https://nexusdesk-demo.onrender.com/demo/) · [SecureScan](https://securescan-demo.onrender.com/) · [Maison Sanaa](https://maison-sanaa-demo.onrender.com/)
@@ -110,3 +110,13 @@ Mission objectives include disabling devices, rescuing engineers, collecting ele
 Controls: A/D or arrows move, W/Up/Space jumps, J/K fires with forward auto-aim, Shift dashes and P/Escape pauses. Mouse aim, held fire and touch buttons remain. Recruit reduces incoming damage. Audio starts off, reduced motion disables rain/shake, and switching tabs pauses play.
 
 Modules: `game-levels.js` owns authored campaign data and checkpoint validation, `game-engine.js` owns simulation, `game-art.js` owns original sprite/scenery rendering, and `game.js` owns input, story panels and saved progress. Run `node --test tests/game-engine.test.mjs` (Node 22+) and `python3 -m unittest discover -s tests -v`.
+
+
+## Iron Protocol 3D
+The default `/game.html` edition is a third-person WebGL 2 game, with real movement in depth, perspective camera, articulated 3D characters, directional shadows, projectile collisions in three dimensions, cover, service platforms and a mission radar. All five story missions, two operatives, engineer rescues, data collection and three bosses remain. A lighter perspective renderer draws the same 3D geometry with Canvas when WebGL is unavailable; it keeps the same movement, combat and campaign. The complete original 2D campaign is at `/game-2d.html` for visitors whose devices cannot run the 3D edition. Graphics are original models assembled in code, not imported franchise assets.
+
+**Controls:** W/A/S/D or arrows move relative to the camera; Space jumps; J/K or the Fire button auto-aims; hold the left mouse button for manual aim; Shift dashes; Q/E or right-drag orbits the view; C or Reset view faces the route again; P/Escape pauses. Four direction buttons, Jump, Dash and Fire support touch input. The radar and distance marker guide objectives. Audio starts off and switching tabs pauses play. The 3D edition saves checkpoints, unlocked missions and best scores under separate localStorage keys, preserving the 2D campaign's saved progress.
+
+`game3d-engine.js` is the deterministic X/Y/Z simulation; `game3d-renderer.js` draws the world and animated models, with `game3d-software.js` as its Canvas perspective fallback; `game3d.js` owns input, story UI and checkpoints. Both editions share `game-levels.js`. The locally bundled `game-three.js` is Three.js 0.180.0 (MIT; `game-three.LICENSE.txt`), so the game makes no runtime CDN requests and needs no JavaScript build step to host. Use the same FastAPI/Render start commands above; new game routes and assets are explicitly served by `app.py`.
+
+Run `node --test tests/game-engine.test.mjs tests/game3d-engine.test.mjs` and `python3 -m unittest discover -s tests -v`. The 3D tests cover movement in depth, camera-relative controls, raised-platform jumping, cover and swept projectile collisions, objective gating and both heroes clearing all five missions using normal input.
