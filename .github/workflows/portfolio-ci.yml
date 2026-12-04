@@ -17,6 +17,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/game-engine.test.mjs tests/game3d-engine.test.mjs
+      - run: node --test tests/game-engine.test.mjs tests/game3d-engine.test.mjs tests/game3d-rendering.test.mjs
       - run: pip install -r requirements.txt httpx
       - run: python -m unittest discover -s tests -v

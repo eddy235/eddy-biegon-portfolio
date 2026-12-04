@@ -1,7 +1,7 @@
 import {createGame3D as createGame,missionProgress as objectives} from './game3d-engine.js';
 import {LEVELS,CHARACTERS,validateCheckpoint} from './game-levels.js';
 import {portrait} from './game-art.js';
-import {create3DRenderer} from './game3d-renderer.js';
+import {create3DRenderer} from './game3d-renderer.js?v=ink-steel-2';
 const $=s=>document.querySelector(s),canvas=$('#action-canvas'),overlay=$('#mission-overlay'),start=$('#mission-start'),restart=$('#mission-restart'),pause=$('#pause-button');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mode='recruit',character='mara',game=createGame(),input={},pointerAim=null,pointerPosition=null,lastTime=0,hudTime=0,dirty=true,best=0,sound=false,audio=null,shake=0,checkpoint=null,unlocked=0;
@@ -10,6 +10,10 @@ try{best=Number(localStorage.getItem('eddy-iron-protocol-3d-best')||0)||0;checkp
 const format=n=>String(Math.floor(n)).padStart(5,'0');
 let renderer=null,orbitPointer=null;
 try{renderer=create3DRenderer(canvas,$('#game-radar'));}catch{canvas.dataset.renderer='unavailable';}
+function syncGraphics(){const high=renderer?.getQuality()==='high';$('#graphics-button').textContent=high?'Graphics: Detailed':'Graphics: Light';$('#graphics-button').setAttribute('aria-pressed',String(high));}
+try{const q=localStorage.getItem('eddy-iron-protocol-3d-graphics');if(q==='high'||q==='low')renderer?.setQuality(q);}catch{}
+syncGraphics();
+$('#graphics-button').addEventListener('click',()=>{if(!renderer)return;const q=renderer.getQuality()==='high'?'low':'high';renderer.setQuality(q);try{localStorage.setItem('eddy-iron-protocol-3d-graphics',q);}catch{}syncGraphics();dirty=true;});
 for(const [id,who] of [['mara-choice','mara'],['atlas-choice','atlas'],['mara-bio','mara'],['atlas-bio','atlas'],['nia-bio','nia'],['radio-portrait','nia']])portrait($('#'+id),who);
 function sizePlayfield(){renderer?.resize();dirty=true;}
 new ResizeObserver(sizePlayfield).observe($('#game-stage'));sizePlayfield();

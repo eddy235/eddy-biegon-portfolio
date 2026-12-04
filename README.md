@@ -120,3 +120,11 @@ The default `/game.html` edition is a third-person WebGL 2 game, with real movem
 `game3d-engine.js` is the deterministic X/Y/Z simulation; `game3d-renderer.js` draws the world and animated models, with `game3d-software.js` as its Canvas perspective fallback; `game3d.js` owns input, story UI and checkpoints. Both editions share `game-levels.js`. The locally bundled `game-three.js` is Three.js 0.180.0 (MIT; `game-three.LICENSE.txt`), so the game makes no runtime CDN requests and needs no JavaScript build step to host. Use the same FastAPI/Render start commands above; new game routes and assets are explicitly served by `app.py`.
 
 Run `node --test tests/game-engine.test.mjs tests/game3d-engine.test.mjs` and `python3 -m unittest discover -s tests -v`. The 3D tests cover movement in depth, camera-relative controls, raised-platform jumping, cover and swept projectile collisions, objective gating and both heroes clearing all five missions using normal input.
+
+
+### Ink + Steel graphics edition
+The 3D edition uses an original illustrated art direction: painted surface textures, ink contours, stepped lighting, warmer environment palettes, articulated character equipment, weapon recoil and muzzle flashes, floating damage numbers and a closer shoulder camera. Both operatives, mission objectives, level progression, checkpoints and the sticky portfolio navigation are preserved. The 2D edition keeps its existing artwork.
+
+Detailed/Light graphics can be changed in the HUD and persist on this device. Accelerated rendering uses Three.js MeshToonMaterial and the bundled Three.js OutlineEffect (MIT, covered by game-three.LICENSE.txt). Canvas fallback renders the same geometry with perspective-correct texture sampling, a depth buffer, stepped light and visible-surface contours. Light limits resolution and distant detail for less powerful devices; Detailed increases resolution and enables hardware shadows when WebGL is available. No runtime CDN or art downloads are needed.
+
+`game3d-style.js` owns original procedural materials, models and scenery. `game3d-outline.js` is the bundled Three.js effect. Rendering checks: `node --test tests/game3d-rendering.test.mjs`; campaign checks remain in the two engine test files. Versioned game asset URLs refresh the illustration update for returning visitors.

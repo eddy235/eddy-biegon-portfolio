@@ -21,7 +21,7 @@ def check(origin):
 
     status, _, raw = get("/health")
     assert status == 200 and json.loads(raw) == {"status":"ok","read_only":True}, "Incorrect public read-only mode"
-    for path in ("/", "/projects.html", "/cyberlab.html", "/game.html", "/game.css", "/game.js", "/game-engine.js", "/game-levels.js", "/game-art.js", "/game-2d.html", "/game3d.js", "/game3d-engine.js", "/game3d-renderer.js", "/game3d-software.js", "/game-three.js", "/game-three.LICENSE.txt", "/services.html", "/styles.css", "/script.js", "/EDDY_BIEGON_CV.docx"):
+    for path in ("/", "/projects.html", "/cyberlab.html", "/game.html", "/game.css", "/game.js", "/game-engine.js", "/game-levels.js", "/game-art.js", "/game-2d.html", "/game3d.js", "/game3d-engine.js", "/game3d-renderer.js", "/game3d-software.js", "/game3d-style.js", "/game3d-outline.js", "/game-three.js", "/game-three.LICENSE.txt", "/services.html", "/styles.css", "/script.js", "/EDDY_BIEGON_CV.docx"):
         status, _, _ = get(path)
         assert status == 200, f"Public page/resource failed: {path} HTTP {status}"
     status, _, raw = get("/api/projects")

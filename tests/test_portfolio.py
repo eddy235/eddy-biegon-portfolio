@@ -23,7 +23,7 @@ class PortfolioReleaseTests(unittest.TestCase):
         shutil.rmtree(_TMP, ignore_errors=True)
 
     def test_pages_assets_and_game_preserved(self):
-        for route in ('/', '/index.html', '/projects.html', '/cyberlab.html', '/about.html', '/contact.html', '/game.html', '/game.js', '/game-engine.js', '/game-levels.js', '/game-art.js', '/game.css', '/game-2d.html', '/game3d.js', '/game3d-engine.js', '/game3d-renderer.js', '/game3d-software.js', '/game-three.js', '/game-three.LICENSE.txt', '/services.html', '/styles.css', '/script.js', '/EDDY_BIEGON_CV.docx'):
+        for route in ('/', '/index.html', '/projects.html', '/cyberlab.html', '/about.html', '/contact.html', '/game.html', '/game.js', '/game-engine.js', '/game-levels.js', '/game-art.js', '/game.css', '/game-2d.html', '/game3d.js', '/game3d-engine.js', '/game3d-renderer.js', '/game3d-software.js', '/game3d-style.js', '/game3d-outline.js', '/game-three.js', '/game-three.LICENSE.txt', '/services.html', '/styles.css', '/script.js', '/EDDY_BIEGON_CV.docx'):
             self.assertEqual(self.client.get(route).status_code, 200, route)
         html=self.client.get('/').text
         self.assertIn('href="game.html"', html)
@@ -32,7 +32,7 @@ class PortfolioReleaseTests(unittest.TestCase):
         self.assertIn('id="action-canvas"', game)
         self.assertIn('id="mission-start"', game)
         self.assertIn('id="pause-button"', game)
-        self.assertIn('src="game3d.js"', game)
+        self.assertIn('src="game3d.js?v=ink-steel-2"', game)
         self.assertIn('data-action="forward"', game)
         self.assertIn('href="game-2d.html"', game)
         self.assertIn('src="game.js"', self.client.get('/game-2d.html').text)
