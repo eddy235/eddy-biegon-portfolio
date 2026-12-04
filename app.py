@@ -421,7 +421,7 @@ for page in ["index.html", "about.html", "experience.html", "projects.html", "cy
     app.add_api_route(path, lambda p=page: FileResponse(BASE_DIR / p), methods=["GET"], include_in_schema=False)
 
 # Static assets and downloadable CV.
-for name in ["styles.css", "script.js", "game.css", "game.js", "game-engine.js", "admin.css", "admin.js", "EDDY_BIEGON_CV.docx"]:
+for name in ["styles.css", "script.js", "game.css", "game.js", "game-engine.js", "game-levels.js", "game-art.js", "admin.css", "admin.js", "EDDY_BIEGON_CV.docx"]:
     path = "/" + name
     app.add_api_route(path, lambda n=name: FileResponse(BASE_DIR / n), methods=["GET"], include_in_schema=False)
 

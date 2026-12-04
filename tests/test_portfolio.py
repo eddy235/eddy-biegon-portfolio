@@ -23,7 +23,7 @@ class PortfolioReleaseTests(unittest.TestCase):
         shutil.rmtree(_TMP, ignore_errors=True)
 
     def test_pages_assets_and_game_preserved(self):
-        for route in ('/', '/index.html', '/projects.html', '/cyberlab.html', '/about.html', '/contact.html', '/game.html', '/game.js', '/game-engine.js', '/game.css', '/services.html', '/styles.css', '/script.js', '/EDDY_BIEGON_CV.docx'):
+        for route in ('/', '/index.html', '/projects.html', '/cyberlab.html', '/about.html', '/contact.html', '/game.html', '/game.js', '/game-engine.js', '/game-levels.js', '/game-art.js', '/game.css', '/services.html', '/styles.css', '/script.js', '/EDDY_BIEGON_CV.docx'):
             self.assertEqual(self.client.get(route).status_code, 200, route)
         html=self.client.get('/').text
         self.assertIn('href="game.html"', html)
