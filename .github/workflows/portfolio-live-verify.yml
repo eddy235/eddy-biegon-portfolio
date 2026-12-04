@@ -11,21 +11,40 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Wait for 3D game deployment
+      - name: Wait for the committed game page
         run: |
           python - <<'PY'
+          import os
           import time
-          from urllib.request import urlopen
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          expected = Path('game.html').read_bytes()
+          url = 'https://eddy-biegon-portfolio.onrender.com/game.html?release=' + os.environ['GITHUB_SHA']
           for attempt in range(24):
               try:
-                  with urlopen('https://eddy-biegon-portfolio.onrender.com/game3d.js', timeout=15) as response:
-                      if response.status == 200 and b'createGame3D' in response.read():
+                  with urlopen(Request(url, headers={'Cache-Control': 'no-cache'}), timeout=10) as response:
+                      if response.status == 200 and response.read() == expected:
                           break
               except Exception:
                   pass
-              time.sleep(10)
+              time.sleep(8)
           else:
-              raise SystemExit('3D deployment did not become ready')
+              raise SystemExit('The committed game page did not become ready')
           PY
       - name: Check pages, game assets, project API and admin isolation
-        run: python scripts/verify_live.py https://eddy-biegon-portfolio.onrender.com
+        run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+          import time
+          command = [sys.executable, 'scripts/verify_live.py', 'https://eddy-biegon-portfolio.onrender.com']
+          for attempt in range(6):
+              result = subprocess.run(command, capture_output=True, text=True)
+              if result.returncode == 0:
+                  print(result.stdout)
+                  break
+              print(result.stdout + result.stderr)
+              if attempt == 5:
+                  raise SystemExit(result.returncode)
+              time.sleep(5)
+          PY
