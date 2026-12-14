@@ -128,3 +128,7 @@ The 3D edition uses an original illustrated art direction: painted surface textu
 Detailed/Light graphics can be changed in the HUD and persist on this device. Accelerated rendering uses Three.js MeshToonMaterial and the bundled Three.js OutlineEffect (MIT, covered by game-three.LICENSE.txt). Canvas fallback renders the same geometry with perspective-correct texture sampling, a depth buffer, stepped light and visible-surface contours. Light limits resolution and distant detail for less powerful devices; Detailed increases resolution and enables hardware shadows when WebGL is available. No runtime CDN or art downloads are needed.
 
 `game3d-style.js` owns original procedural materials, models and scenery. `game3d-outline.js` is the bundled Three.js effect. Rendering checks: `node --test tests/game3d-rendering.test.mjs`; campaign checks remain in the two engine test files. Versioned game asset URLs refresh the illustration update for returning visitors.
+
+
+## Jowa Water client website
+[Jowa Water Ltd](https://jowawater.co.ke/) appears in the Web projects with HTML, CSS, JavaScript, PHP, responsive design and accessibility tags. Its card uses a locally served screenshot of the actual homepage and links to the live website. The listing includes service and coverage pages, bilingual support, enquiry features, accessibility tools and WhatsApp contact.

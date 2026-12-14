@@ -193,6 +193,21 @@ def init_db():
                 con.execute("INSERT INTO projects(title,eyebrow,summary,category,tags,url,image_url,featured,sort_order) VALUES(?,?,?,?,?,?,?,?,?)", (title,eyebrow,summary,category,tags,url,"",featured,order))
             elif title.startswith("Tulia Care"):
                 con.execute("UPDATE projects SET url=? WHERE title=?", (url,title))
+        # Add the client website to new and existing CMS databases without
+        # replacing published project records or creating restart duplicates.
+        jowa = (
+            "Jowa Water Ltd — Business Website",
+            "Client Website / Water Services",
+            "Bilingual website for Jowa Water Ltd in Migori, with service and coverage pages, water delivery enquiries, accessibility tools, an on-site assistant and WhatsApp contact.",
+            "web", "HTML,CSS,JavaScript,PHP,Responsive Design,Accessibility",
+            "https://jowawater.co.ke/", "/jowa-water-preview.jpg", 1, 25,
+        )
+        con.execute(
+            "INSERT INTO projects(title,eyebrow,summary,category,tags,url,image_url,featured,sort_order) "
+            "SELECT ?,?,?,?,?,?,?,?,? WHERE NOT EXISTS ("
+            "SELECT 1 FROM projects WHERE title=? OR lower(rtrim(url,'/'))=?)",
+            (*jowa, jowa[0], jowa[5].rstrip('/').lower()),
+        )
         if con.execute("SELECT COUNT(*) FROM certifications").fetchone()[0] == 0:
             con.executemany(
                 "INSERT INTO certifications(title,issuer,date_text,summary,sort_order) VALUES(?,?,?,?,?)",
@@ -421,7 +436,7 @@ for page in ["index.html", "about.html", "experience.html", "projects.html", "cy
     app.add_api_route(path, lambda p=page: FileResponse(BASE_DIR / p), methods=["GET"], include_in_schema=False)
 
 # Static assets and downloadable CV.
-for name in ["styles.css", "script.js", "game.css", "game-nav.js", "game.js", "game-engine.js", "game-levels.js", "game-art.js", "game3d.js", "game3d-engine.js", "game3d-renderer.js", "game3d-software.js", "game3d-style.js", "game3d-outline.js", "game-three.js", "game-three.LICENSE.txt", "admin.css", "admin.js", "EDDY_BIEGON_CV.docx"]:
+for name in ["styles.css", "script.js", "jowa-water-preview.jpg", "game.css", "game-nav.js", "game.js", "game-engine.js", "game-levels.js", "game-art.js", "game3d.js", "game3d-engine.js", "game3d-renderer.js", "game3d-software.js", "game3d-style.js", "game3d-outline.js", "game-three.js", "game-three.LICENSE.txt", "admin.css", "admin.js", "EDDY_BIEGON_CV.docx"]:
     path = "/" + name
     app.add_api_route(path, lambda n=name: FileResponse(BASE_DIR / n), methods=["GET"], include_in_schema=False)
 
